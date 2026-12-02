@@ -1105,3 +1105,21 @@ h1, h2, h3, h4 {
   .js .route .port { transform: none; }
   .js .steps::before, .js .timeline::before { transform: none; }
 }
+
+/* ---------- Refinements ---------- */
+/* Lining figures: Cormorant's default old-style numerals make "01" read as "oı" */
+h1, h2, h3, h4, .step-num, .figure-value { font-variant-numeric: lining-nums; }
+
+/* Darker, directional veil on the hero for legibility */
+.hero::after {
+  background:
+    linear-gradient(90deg, rgba(16, 42, 74, .55) 0%, rgba(16, 42, 74, .15) 60%, rgba(16, 42, 74, .3) 100%),
+    linear-gradient(180deg, rgba(16, 42, 74, .7) 0%, rgba(16, 42, 74, .42) 30%, rgba(16, 42, 74, .62) 58%, rgba(16, 42, 74, .95) 88%, var(--navy) 100%);
+}
+[dir="rtl"] .hero::after {
+  background:
+    linear-gradient(270deg, rgba(16, 42, 74, .55) 0%, rgba(16, 42, 74, .15) 60%, rgba(16, 42, 74, .3) 100%),
+    linear-gradient(180deg, rgba(16, 42, 74, .7) 0%, rgba(16, 42, 74, .42) 30%, rgba(16, 42, 74, .62) 58%, rgba(16, 42, 74, .95) 88%, var(--navy) 100%);
+}
+
+.mandate-box { align-self: start; }
