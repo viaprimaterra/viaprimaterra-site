@@ -263,7 +263,7 @@
       var message = '';
       fields.forEach(function (f) {
         var val = valueOf(f);
-        if (!val) return;
+        if (!val || f.name.charAt(0) === '_') return;
         if (f.name === 'message') { message = val; return; }
         lines.push(f.getAttribute('data-label') + ': ' + val);
       });
@@ -275,12 +275,45 @@
       return { subject: subject, body: body };
     }
 
+    /* Direct sending through FormSubmit (no backend on this site) */
+    var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+    var submitBtn = form.querySelector('[type="submit"]');
+    var honey = form.querySelector('[name="_honey"]');
+    function setStatus(msg, isError) {
+      if (!status) return;
+      status.textContent = msg || '';
+      status.classList.toggle('is-error', !!isError);
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate()) return;
+      if (honey && honey.value) return;
       var m = compose();
-      window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
-      if (status) status.textContent = form.getAttribute('data-msg-mail');
+      var payload = { _subject: m.subject, _template: 'table', _captcha: 'false' };
+      fields.forEach(function (f) {
+        var val = valueOf(f);
+        if (val && f.name.charAt(0) !== '_') payload[f.getAttribute('data-label') || f.name] = val;
+      });
+      var replyTo = form.querySelector('[name="email"]');
+      if (replyTo) payload._replyto = replyTo.value.trim();
+      if (submitBtn) submitBtn.disabled = true;
+      setStatus(form.getAttribute('data-msg-sending'));
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+        });
+      }).then(function () {
+        form.reset();
+        setStatus(form.getAttribute('data-msg-sent'));
+      }).catch(function () {
+        setStatus(form.getAttribute('data-msg-error'), true);
+      }).then(function () {
+        if (submitBtn) submitBtn.disabled = false;
+      });
     });
 
     var waBtn = form.querySelector('[data-whatsapp]');
