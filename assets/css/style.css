@@ -1074,6 +1074,7 @@ body::after {
 }
 .partners-list a:hover .partner-name { transform: translateX(10px); }
 [dir="rtl"] .partners-list a:hover .partner-name { transform: translateX(-10px); }
+[dir="rtl"] .partner-name { direction: ltr; unicode-bidi: isolate; }
 .partner-url {
   display: inline-flex;
   align-items: center;
