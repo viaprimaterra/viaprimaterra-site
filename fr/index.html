@@ -32,9 +32,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
-<script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 
 <script type="application/ld+json">
 {
@@ -528,11 +528,11 @@
       </div>
 
       <form class="contact-form" id="contact-form" data-reveal style="--d:1"
-            action="mailto:info@viaprimaterra.com" method="post" enctype="text/plain"
+            action="https://formsubmit.co/info@viaprimaterra.com" method="POST"
             data-subject="Demande via le site"
             data-msg-required="Merci de renseigner ce champ."
             data-msg-email="Merci d’indiquer une adresse e-mail valide."
-            data-msg-mail="Votre messagerie devrait s’ouvrir avec votre message. Sinon, écrivez-nous à info@viaprimaterra.com."
+            data-msg-sending="Envoi en cours…" data-msg-sent="Merci, votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais." data-msg-error="L’envoi a échoué. Écrivez-nous à info@viaprimaterra.com ou passez par WhatsApp."
             data-msg-whatsapp="WhatsApp devrait s’ouvrir avec votre message, prêt à être envoyé.">
         <div class="field">
           <label for="f-name">Nom<span class="req" aria-hidden="true">*</span></label>
@@ -580,12 +580,13 @@
           <label for="f-message">Message</label>
           <textarea id="f-message" name="message" rows="5" data-label="Message"></textarea>
         </div>
+        <div class="visually-hidden" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-actions">
-          <button class="btn btn--light" type="submit">Envoyer par e-mail
+          <button class="btn btn--light" type="submit">Envoyer le message
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <button class="btn btn--outline-light" type="button" data-whatsapp>Envoyer via WhatsApp</button>
         </div>
-        <p class="form-note">* Champs requis. Le formulaire ouvre votre propre messagerie ou WhatsApp avec le message pré-rempli ; aucune donnée n’est conservée par ce site.</p>
+        <p class="form-note">* Champs requis. Votre message est transmis directement à info@viaprimaterra.com via FormSubmit, un service d’acheminement de formulaires. Ce site ne conserve aucune donnée.</p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
 
