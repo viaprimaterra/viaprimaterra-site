@@ -33,9 +33,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;family=Noto+Naskh+Arabic:wght@500;600&amp;display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=3">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
 <script>document.documentElement.classList.add('js');</script>
-<script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 
 <script type="application/ld+json">
 {
@@ -529,11 +529,11 @@
       </div>
 
       <form class="contact-form" id="contact-form" data-reveal style="--d:1"
-            action="mailto:info@viaprimaterra.com" method="post" enctype="text/plain"
+            action="https://formsubmit.co/info@viaprimaterra.com" method="POST"
             data-subject="استفسار عبر الموقع"
             data-msg-required="يُرجى تعبئة هذا الحقل."
             data-msg-email="يُرجى إدخال عنوان بريد إلكتروني صالح."
-            data-msg-mail="سيُفتح تطبيق البريد لديكم مع رسالتكم. إن لم يحدث ذلك، راسلونا على info@viaprimaterra.com."
+            data-msg-sending="جارٍ الإرسال…" data-msg-sent="شكرًا لكم، تم إرسال رسالتكم. سنعود إليكم في أقرب وقت." data-msg-error="تعذّر إرسال الرسالة. يُرجى مراسلتنا على info@viaprimaterra.com أو التواصل عبر واتساب."
             data-msg-whatsapp="سيُفتح واتساب مع رسالتكم جاهزةً للإرسال.">
         <div class="field">
           <label for="f-name">الاسم<span class="req" aria-hidden="true">*</span></label>
@@ -581,12 +581,13 @@
           <label for="f-message">الرسالة</label>
           <textarea id="f-message" name="message" rows="5" data-label="الرسالة"></textarea>
         </div>
+        <div class="visually-hidden" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="form-actions">
-          <button class="btn btn--light" type="submit">الإرسال عبر البريد الإلكتروني
+          <button class="btn btn--light" type="submit">إرسال الرسالة
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <button class="btn btn--outline-light" type="button" data-whatsapp>الإرسال عبر واتساب</button>
         </div>
-        <p class="form-note">* حقول إلزامية. يفتح النموذج تطبيق البريد أو واتساب لديكم مع رسالة معبّأة مسبقًا، ولا يحتفظ هذا الموقع بأي بيانات.</p>
+        <p class="form-note">* حقول إلزامية. تصل رسالتكم مباشرةً إلى info@viaprimaterra.com عبر خدمة FormSubmit لتوصيل النماذج، ولا يحتفظ هذا الموقع بأي بيانات.</p>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
 
