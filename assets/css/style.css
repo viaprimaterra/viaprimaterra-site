@@ -1158,6 +1158,8 @@ body::after {
 .form-note { grid-column: 1 / -1; font-size: .8125rem; color: var(--on-navy-soft); }
 .form-status { grid-column: 1 / -1; font-size: .875rem; color: var(--copper-light); }
 .form-status:empty { display: none; }
+.form-status.is-error { color: var(--error-light); }
+.btn:disabled { opacity: .55; cursor: wait; }
 
 .contact-details {
   grid-column: 1 / -1;
